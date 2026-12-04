@@ -98,9 +98,11 @@ export function Nav({embedded = false}: {embedded?: boolean}) {
   const pathname = usePathname()
   const projectOpen = searchParams.get('project') !== null
   const {scrolled, menuOpen, setMenuOpen} = useNavVisibility()
-  // Over the hero (or an open menu sheet) the bar is cream-on-transparent. Everywhere
-  // else it's ink on cream. Route and menu changes snap; only scrolling the hero fades.
+  // Over the hero the bar is cream-on-transparent. On the media kit the bar is
+  // the same paper as the page, painted solid so scrolling type doesn't show
+  // through it. Everywhere else it's ink on cream.
   const overHero = !scrolled && !projectOpen
+  const onMediaKit = pathname === '/media-kit'
   const [hidden, setHidden] = useState(false)
   const lastY = useRef(0)
   const travel = useRef(0)
@@ -167,7 +169,8 @@ export function Nav({embedded = false}: {embedded?: boolean}) {
       <header
         className="fixed inset-x-0 top-0 z-[80]"
         style={{
-          background: creamText ? 'rgba(20,19,16,0)' : '#faf9f6',
+          backgroundColor: onMediaKit ? 'transparent' : creamText ? 'rgba(20,19,16,0)' : '#faf9f6',
+          backgroundImage: onMediaKit ? 'url(/media-kit/paper.jpg)' : undefined,
           transform: hidden && !menuOpen ? 'translateY(-100%)' : 'none',
           transition: animateChrome
             ? 'background-color 400ms ease-out, transform 300ms ease-out'
