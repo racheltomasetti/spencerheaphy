@@ -153,6 +153,37 @@
     text-align: left;
   }
 }
+
+/* Phone: three links, then two centered beneath. Desktop stays one left-aligned row. */
+.kit-links {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  justify-items: center;
+  row-gap: 0.75rem;
+  text-align: center;
+}
+.kit-links a {
+  grid-column: span 2;
+  white-space: nowrap;
+}
+.kit-links a:nth-child(4) {
+  grid-column: 2 / span 2;
+}
+@media (min-width: 768px) {
+  .kit-links {
+    display: flex;
+    flex-wrap: wrap;
+    column-gap: 2rem;
+    row-gap: 0.75rem;
+    justify-content: flex-start;
+    text-align: left;
+  }
+  .kit-links a,
+  .kit-links a:nth-child(4) {
+    grid-column: auto;
+    white-space: normal;
+  }
+}
 .kit-name {
   font-size: clamp(48px, 5vw, 64px);
 }

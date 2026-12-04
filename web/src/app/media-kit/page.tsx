@@ -147,7 +147,7 @@ export default function MediaKitPage() {
         </div>
         <nav
           aria-label="Media kit sections"
-          className={`${INNER} mt-14 flex flex-wrap gap-x-8 gap-y-3 border-t border-foreground/20 py-4 text-xs uppercase tracking-[0.18em]`}
+          className={`${INNER} kit-links mt-14 border-t border-foreground/20 py-4 text-xs uppercase tracking-[0.18em]`}
         >
           {SECTIONS.map((section) => (
             <a key={section.href} href={section.href} className={SECTION_LINK}>
