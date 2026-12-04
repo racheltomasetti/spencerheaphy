@@ -85,13 +85,13 @@ function Pending() {
 
 function Decoration({
   name,
-  className,
+  className = '',
   settle = false,
   rest = 0,
   style,
 }: {
   name: 'star' | 'paperclip' | 'arrow'
-  className: string
+  className?: string
   settle?: boolean
   rest?: number
   style?: CSSProperties
@@ -192,7 +192,11 @@ export default function MediaKitPage() {
               sizes="(min-width: 768px) 440px, 90vw"
               className="aspect-[4/5] h-auto w-full object-cover object-bottom"
             />
-            <p aria-hidden className={`${HAND} absolute top-[4%] left-[4%] -rotate-6 text-[1.15rem] leading-none text-white`}>
+            <p
+              aria-hidden
+              className={`${HAND} absolute z-10 leading-none text-white`}
+              style={{top: '4%', left: '4%', fontSize: '1.15rem', transform: 'rotate(-6deg)'}}
+            >
               Founder
             </p>
             <Decoration
